@@ -9,13 +9,13 @@
 
 Every attempt before this one gave a component its style as a class name. This one asks the browser for real isolation.
 
-`src/components/counter/index.tsx` does it in one file, with no build step:
+`src/components/counter/index.tsx` does it in one file, with no macro and no plugin of its own:
 
 1. It loads three things in parallel, the render included: the error fallback, the render and the default skin.
 2. It puts the skin in a constructable stylesheet.
 3. It defines a custom element, and the element's shadow root adopts that stylesheet.
 4. It renders the component into the shadow root, through a portal.
-5. It listens to the store. When the `skin` setting changes, it loads the other skin and replaces the content of the stylesheet. The markup does not change.
+5. It listens to the store. When the `skin` setting changes, it loads the other skin and replaces the content of the stylesheet. The elements stay the same.
 
 ```ts
 const SKINS = {
